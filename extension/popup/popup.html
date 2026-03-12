@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friday</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <span class="brand-name">Friday</span>
+      </div>
+      <div class="header-actions">
+        <button id="historyBtn" class="header-btn" title="History">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </button>
+        <button id="settingsBtn" class="header-btn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <textarea id="commandInput" class="input-field" placeholder="What should I do?" rows="2"></textarea>
+      <div class="input-bar">
+        <select id="languageSelect" class="lang-select">
+          <option value="en">EN</option>
+          <option value="hi">HI</option>
+          <option value="bn">BN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="ja">JA</option>
+          <option value="zh">ZH</option>
+        </select>
+        <button id="executeBtn" class="run-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Run
+        </button>
+      </div>
+    </div>
+
+    <!-- Activity Section -->
+    <div id="activitySection" class="activity hidden">
+      <div class="activity-header">
+        <div class="activity-status">
+          <div id="activityDot" class="dot running"></div>
+          <span id="activityLabel">Working...</span>
+        </div>
+        <button id="stopBtn" class="stop-btn">Stop</button>
+      </div>
+      <div id="activityLog" class="activity-log">
+        <!-- Steps appear here -->
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div id="resultSection" class="result hidden">
+      <div class="result-icon">✓</div>
+      <p id="resultText" class="result-text"></p>
+    </div>
+
+    <!-- Error -->
+    <div id="errorSection" class="error-msg hidden">
+      <p id="errorText"></p>
+    </div>
+
+    <!-- Settings Overlay -->
+    <div id="settingsPanel" class="overlay hidden">
+      <div class="overlay-header">
+        <span>Settings</span>
+        <button id="closeSettingsBtn" class="close-btn">&times;</button>
+      </div>
+      <div class="overlay-body">
+        <label class="field-label">Server URL</label>
+        <input id="serverUrl" class="field-input" type="url" value="http://localhost:3000">
+        <label class="field-label">Max Steps</label>
+        <input id="maxSteps" class="field-input" type="number" value="20" min="1" max="50">
+        <button id="saveSettingsBtn" class="save-btn">Save</button>
+      </div>
+    </div>
+
+    <!-- History Overlay -->
+    <div id="historyPanel" class="overlay hidden">
+      <div class="overlay-header">
+        <span>History</span>
+        <button id="closeHistoryBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="history-empty">No commands yet.</div>
+      </div>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
